@@ -235,6 +235,28 @@
     }
   }
 
+  /* phone viewer: colours, light/dark, full screen and tests live in a bottom sheet (up to 600 px); the same buttons move back on wider screens */
+  var vs = $('dialog.vsheet'), vbtn = $('[data-vsheet]');
+  if (vs && vbtn) {
+    var phoneMq = matchMedia('(max-width:600px)');
+    var parts = [['c', $('.vbar .sws')], ['m', $('[data-vmode]')], ['f', $('.vbar a.hide-sm')], ['t', $('.vtest')]].filter(function (p) { return p[1]; })
+      .map(function (p) { return { slot: $('[data-vs="' + p[0] + '"]', vs), el: p[1], home: p[1].parentNode, next: p[1].nextSibling }; });
+    var place = function () {
+      parts.forEach(function (p) {
+        if (phoneMq.matches) { if (p.el.parentNode !== p.slot) p.slot.appendChild(p.el); }
+        else if (p.el.parentNode !== p.home) p.home.insertBefore(p.el, p.next && p.next.parentNode === p.home ? p.next : null);
+      });
+      if (!phoneMq.matches && vs.open) vs.close();
+    };
+    place();
+    if (phoneMq.addEventListener) phoneMq.addEventListener('change', place); else phoneMq.addListener(place);
+    vbtn.addEventListener('click', function () { vs.showModal(); vbtn.setAttribute('aria-expanded', 'true'); });
+    vs.addEventListener('close', function () { vbtn.setAttribute('aria-expanded', 'false'); });
+    vs.addEventListener('click', function (e) {
+      if (e.target === vs || e.target.closest('[data-close]') || e.target.closest('[data-test]') || e.target.closest('a')) vs.close();
+    });
+  }
+
   /* one sponsor card on showroom pages ([data-sponsor]), from Share's master list; never our own, family or website-builder offers */
   var sp = $('[data-sponsor]');
   if (sp && window.fetch) {

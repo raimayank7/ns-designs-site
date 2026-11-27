@@ -335,3 +335,6 @@ html.shot .ticker div{animation:none}
 .ft .flinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px}.ft .flinks a{color:var(--ink)}
 .widget{margin:0}
 @media (max-width:480px){.rows li{flex-wrap:wrap;padding:16px}.rows li>.price{flex-basis:100%;padding-left:48px;white-space:normal}}
+
+/* phone: bigger tap area for the sample-notice link, no layout change */
+@media (max-width:600px){.smp a{display:inline-block;padding:13px 6px;margin:-13px -6px}}
